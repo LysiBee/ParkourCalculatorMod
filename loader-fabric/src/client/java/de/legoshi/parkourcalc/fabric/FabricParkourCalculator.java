@@ -221,6 +221,7 @@ public class FabricParkourCalculator implements ClientModInitializer {
         application.setBlockPatcher(new de.legoshi.parkourcalc.fabric.sim.FabricBlockPatcher());
         application.getRecorder().setKeyCodes("glfw");
         application.setBlockPicker(new FabricBlockPicker());
+        application.setAutoSolverSource(new de.legoshi.parkourcalc.fabric.sim.FabricWorldSampler());
         application.setPhysicsVariant(de.legoshi.parkourcalc.fabric.sim.BpkModBridge.physicsVariant());
         application.setupUi();
 
@@ -315,6 +316,9 @@ public class FabricParkourCalculator implements ClientModInitializer {
 
     public static void onWorldChange() {
         application.onWorldChange();
+        de.legoshi.parkourcalc.core.autosolver.AutoSolverSession session = application.getAutoSolverSession();
+        if (session != null) session.cancel();
+        de.legoshi.parkourcalc.core.autosolver.AutoSolverView.unbind();
     }
 
     //? if <26.1 {
@@ -789,6 +793,7 @@ public class FabricParkourCalculator implements ClientModInitializer {
         if (application.isPlaybackRunning()) {
             application.renderPlayback();
         }
+        worldRenderer.submitAutoSolver(context);
         if (!shouldDrawPath()) {
             return;
         }
@@ -802,6 +807,7 @@ public class FabricParkourCalculator implements ClientModInitializer {
         if (application.isPlaybackRunning()) {
             application.renderPlayback();
         }
+        worldRenderer.renderAutoSolver(poseStack, buffers, camPos);
         if (shouldDrawPath()) {
             worldRenderer.render(poseStack, buffers, camPos);
         }

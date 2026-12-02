@@ -82,6 +82,7 @@ public final class Application {
 
     private final InputData inputData = new InputData();
     private final OverlayManager overlayManager = new OverlayManager();
+    private de.legoshi.parkourcalc.core.ui.AutoSolverWindow autoSolverWindow;
     private final BoxController boxController = new BoxController();
     private final Settings settings = new Settings();
     private final SelectionManager selection;
@@ -433,6 +434,17 @@ public final class Application {
                 blockOverrideWorld, blockPlacing, this::saveSettings, this::onBlockOverridesChanged));
         overlayManager.register(new de.legoshi.parkourcalc.core.ui.RecorderWindow(recorder, settings, this::toggleRecording,
                 this::saveSettings, systemBridge));
+        autoSolverWindow = new de.legoshi.parkourcalc.core.ui.AutoSolverWindow(settings, inputData,
+                this::saveSettings, () -> onUserChange(0));
+        overlayManager.register(autoSolverWindow);
+    }
+
+    public void setAutoSolverSource(de.legoshi.parkourcalc.core.autosolver.AutoSolverSource source) {
+        if (autoSolverWindow != null) autoSolverWindow.setSource(source);
+    }
+
+    public de.legoshi.parkourcalc.core.autosolver.AutoSolverSession getAutoSolverSession() {
+        return autoSolverWindow == null ? null : autoSolverWindow.session();
     }
 
     public de.legoshi.parkourcalc.core.record.HumanRecorder getRecorder() {

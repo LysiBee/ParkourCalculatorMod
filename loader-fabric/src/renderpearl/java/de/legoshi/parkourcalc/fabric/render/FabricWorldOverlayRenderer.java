@@ -106,6 +106,21 @@ public final class FabricWorldOverlayRenderer {
         cached.finishFrame();
     }
 
+    public void submitAutoSolver(LevelRenderContext context) {
+        if (!settings.viewAutoSolver) return;
+        CameraRenderState camera = context.levelState().cameraRenderState;
+        Vec3 cameraPos = camera.pos;
+        PoseStack poseStack = new PoseStack();
+        poseStack.pushPose();
+        poseStack.translate(-cameraPos.x, -cameraPos.y, -cameraPos.z);
+        context.submitNodeCollector().submitCustomGeometry(poseStack, FabricRenderLayers.THIN_LINES, (pose, buffer) ->
+                de.legoshi.parkourcalc.core.autosolver.AutoSolverView.draw(
+                        new FabricBoxRenderer(pose.pose(), buffer, BoxRenderer.Mode.LINES),
+                        settings.autoSolverFrontier, true)
+        );
+        poseStack.popPose();
+    }
+
     public void submitGizmo(LevelRenderContext context) {
         submitSelectionBlocks(context);
         submitBlockOverrideOutlines(context);

@@ -89,6 +89,17 @@ public final class FabricWorldOverlayRenderer {
         Perf.stop("worldOverlay", renderStart);
     }
 
+    public void renderAutoSolver(PoseStack poseStack, MultiBufferSource.BufferSource buffers, Vec3 camPos) {
+        if (!settings.viewAutoSolver) return;
+        poseStack.pushPose();
+        poseStack.translate(-camPos.x, -camPos.y, -camPos.z);
+        FabricBoxRenderer lines = new FabricBoxRenderer(poseStack.last().pose(),
+                buffers.getBuffer(FabricRenderLayers.LINES), BoxRenderer.Mode.LINES);
+        de.legoshi.parkourcalc.core.autosolver.AutoSolverView.draw(lines, settings.autoSolverFrontier, true);
+        poseStack.popPose();
+        buffers.endBatch();
+    }
+
     private void emitGizmo(FabricBoxRenderer lines, Vec3 camPos) {
         int gizmoIdx = yawGizmo.getSelectedIndex();
         if (gizmoIdx < 0) {

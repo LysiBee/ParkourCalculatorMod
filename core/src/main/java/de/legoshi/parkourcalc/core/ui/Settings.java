@@ -91,6 +91,7 @@ public final class Settings {
     private static final boolean DEFAULT_VIEW_SENSE_FINDER = false;
     private static final boolean DEFAULT_SENSE_FINDER_COUNT_VIEW = false;
     private static final boolean DEFAULT_VIEW_RECORDER = false;
+    private static final boolean DEFAULT_VIEW_AUTO_SOLVER = false;
     private static final boolean DEFAULT_VIEW_BLOCK_OVERRIDES = false;
     private static final boolean DEFAULT_BLOCK_OVERRIDE_OUTLINES_DURING_REPLAY = false;
     private static final boolean DEFAULT_VIEW_KEYSTROKES = false;
@@ -251,6 +252,8 @@ public final class Settings {
     public boolean onejumpStopKeysOnFail = false;
     public boolean onejumpStopTurnOnFail = false;
     public boolean viewRecorder = DEFAULT_VIEW_RECORDER;
+    public boolean viewAutoSolver = DEFAULT_VIEW_AUTO_SOLVER;
+    public boolean autoSolverFrontier = true;
     public boolean viewBlockOverrides = DEFAULT_VIEW_BLOCK_OVERRIDES;
     public boolean blockOverrideOutlinesDuringReplay = DEFAULT_BLOCK_OVERRIDE_OUTLINES_DURING_REPLAY;
     public boolean viewKeystrokes = DEFAULT_VIEW_KEYSTROKES;
